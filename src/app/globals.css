@@ -414,6 +414,118 @@ a {
   background: rgba(250, 249, 245, .42);
 }
 
+.services-book-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 56px);
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.services-book-column,
+.services-book-copy {
+  min-width: 0;
+}
+
+.services-book-column {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.services-book-column .journal-viewport {
+  overflow: visible;
+  margin-bottom: -280px;
+  margin-top: -70px;
+}
+
+.services-book-copy {
+  text-align: left;
+  transform: translate(50px, -50px);
+}
+
+.services-book-copy .services-heading {
+  display: block;
+  margin: 0;
+}
+
+.services-book-copy .services-heading h2 {
+  max-width: 100%;
+  font-size: clamp(2rem, 3.2vw, 3rem);
+  line-height: 1.1;
+}
+
+.services-book-copy .services-heading h2 span {
+  color: #7E7C9C;
+}
+
+.services-book-description {
+  max-width: 520px;
+  margin: 20px 0 24px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.services-book-benefits {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.services-book-benefits li {
+  color: #282724;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.services-book-benefits li::before {
+  content: "✓";
+  display: inline-flex;
+  width: 17px;
+  height: 17px;
+  margin-right: 10px;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid #01000a;
+  border-radius: 3px 2px 4px 1px;
+  color: #9290B5;
+  font-family: 'Caveat', cursive;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+  vertical-align: middle;
+  transform: rotate(-3deg);
+}
+
+@media (max-width: 950px) {
+  .services-book-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .services-book-column .journal-viewport {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  .services-book-copy {
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+}
+
+/* Hide requested Services copy while preserving the section's exact layout space. */
+.services .services-heading .eyebrow,
+.services .service-grid {
+  visibility: hidden;
+}
+
 .services-heading {
   display: flex;
   align-items: baseline;
@@ -988,33 +1100,74 @@ a {
   gap: 12px;
 }
 
-.footer {
-  padding: 70px clamp(22px, 5.5vw, 82px) 25px;
+.conversation-section {
+  padding: 70px clamp(22px, 5.5vw, 82px);
   display: grid;
   grid-template-columns: 1fr auto;
   gap: 40px;
   align-items: center;
+  background-color: #f7f5ef;
+  background-image: url('/collage/services/paper-background.png');
+  background-size: cover;
+  background-position: center;
+  color: var(--ink);
+  position: relative;
 }
 
-.footer h2 {
+.conversation-section h2 {
   margin: 12px 0 5px;
   font: 600 40px 'Space Grotesk', sans-serif;
   letter-spacing: -.05em;
+  color: var(--ink);
 }
 
-.footer p:not(.eyebrow) {
+.conversation-section h2 span {
+  color: #9290B5;
+}
+
+.conversation-section .eyebrow {
+  color: #68618E;
+}
+
+.conversation-section p:not(.eyebrow) {
   color: var(--muted);
   font-size: 13px;
 }
 
+.conversation-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  border: 1px solid rgba(26, 26, 26, .42);
+  border-radius: 4px;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  transition: background .2s ease, color .2s ease, transform .2s ease;
+  white-space: nowrap;
+}
+
+.conversation-cta:hover {
+  background: #9290B5;
+  border-color: #9290B5;
+  color: #171717;
+  transform: translateY(-2px);
+}
+
+.footer {
+  padding: 25px clamp(22px, 5.5vw, 82px);
+  background: #171717;
+  color: #ffffff;
+}
+
 .footer-bottom {
-  grid-column: 1 / -1;
-  padding-top: 25px;
-  border-top: 1px solid var(--line);
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, .16);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  color: var(--muted);
+  color: rgba(255, 255, 255, .68);
   font-size: 11px;
 }
 
@@ -1203,6 +1356,19 @@ a {
   .footer {
     grid-template-columns: 1fr;
     gap: 22px;
+  }
+
+  .conversation-section {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .conversation-section h2 {
+    font-size: 32px;
+  }
+
+  .conversation-cta {
+    justify-content: center;
   }
 
   .footer-bottom {

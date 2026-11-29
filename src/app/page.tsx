@@ -1,11 +1,13 @@
 /*  */
 import Link from "next/link";
 import Image from "next/image";
+import ScrapbookJournal from './ScrapbookJournal';
 
 export default function Home() {
   return (
     <main className="page">
       
+
       <nav className="nav" aria-label="Main navigation">
         <Link className="brand" href="/" aria-label="STELYX home">
           <span className="brand-mark">✳</span>
@@ -309,9 +311,27 @@ export default function Home() {
       </section>
 
       <section className="services section" id="services">
-        <div className="services-heading">
-          <p className="eyebrow">WHAT WE DO</p>
-          <h2>Thoughtfully made. <span>Purposefully built.</span></h2>
+        <div className="services-book-split">
+          <div className="services-book-column">
+            <ScrapbookJournal />
+          </div>
+          <div className="services-book-copy">
+            <div className="services-heading">
+              <p className="eyebrow">WHAT WE DO</p>
+              <h2>
+                Thoughtfully made. <br />
+                <span>Purposefully built.</span>
+              </h2>
+            </div>
+            <p className="services-book-description">
+              Every project comes with the essentials needed for a smooth, reliable launch. No unnecessary add-ons, no cutting corners — just quality built into every step.
+            </p>
+            <ul className="services-book-benefits">
+              <li>Responsive &amp; Accessible</li>
+              <li>Security &amp; Trust</li>
+              <li>Quality &amp; Handover</li>
+            </ul>
+          </div>
         </div>
         <div className="service-grid">
           {[
@@ -458,15 +478,18 @@ export default function Home() {
         </div>
       </section>
 
-      <footer className="footer">
-        <div>
+      <section className="conversation-section" aria-label="Start a conversation">
+        <div className="conversation-copy">
           <p className="eyebrow">GOOD WORK STARTS WITH A CONVERSATION</p>
           <h2>Have an idea? <span>Let&apos;s build it.</span></h2>
           <p>Tell us what you&apos;re trying to create, and we&apos;ll help you figure out the right way forward.</p>
         </div>
-        <a className="footer-cta" href="mailto:hello@stelyx.com">
+        <a className="conversation-cta" href="mailto:hello@stelyx.com">
           Start a conversation <span aria-hidden="true">↗</span>
         </a>
+      </section>
+
+      <footer className="footer">
         <div className="footer-bottom">
           <Link className="brand" href="/">
             <span className="brand-mark">✳</span><span>STELYX</span>

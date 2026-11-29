@@ -1,0 +1,1448 @@
+/* ==========================================================================
+   SCRAPBOOK JOURNAL - NATURAL 3D PHYSICAL BOOK & PAGE FLIP
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* Global physical paper palette */
+  --paper: #EAE8E3;
+  --paper-cool: #D4D3CE;
+  --kraft: #E4D1B9;
+  --lavender: #9290B5;
+  --lavender-light: #B8B6D4;
+  --lavender-wash: rgba(146, 144, 181, 0.18);
+  --charcoal-paper: #232323;
+  --ink: #1A1A1A;
+  --muted: #5C5B57;
+  --line: rgba(35, 35, 35, 0.16);
+
+  /* Dimensions */
+  --book-width: 960px;
+  --book-height: 620px;
+  --page-width: 480px;
+  --spiral-width: 46px;
+  --closed-book-offset: -240px;
+
+  /* Natural Timing Curves */
+  --flip-duration: 0.9s;
+  --flip-ease: cubic-bezier(0.4, 0.05, 0.2, 1);
+}
+
+/* Desk Viewport */
+.journal-viewport {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 0;
+  box-sizing: border-box;
+  background: transparent;
+  perspective: 2400px;
+  user-select: none;
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+/* Ground shadow rig */
+.journal-shadow-rig {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transform: rotate(-4deg) scale(0.78);
+  transform-origin: center center;
+  transition: transform var(--flip-duration) var(--flip-ease);
+}
+
+.journal-shadow-rig::after {
+  content: '';
+  position: absolute;
+  bottom: -32px;
+  left: 4%;
+  width: 92%;
+  height: 60px;
+  background: radial-gradient(ellipse at 50% 50%, rgba(30, 26, 20, 0.45) 0%, rgba(30, 26, 20, 0.18) 45%, rgba(0, 0, 0, 0) 75%);
+  filter: blur(16px);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  transform: rotateX(20deg);
+  transition: all var(--flip-duration) var(--flip-ease);
+}
+
+/* Shadow when closed */
+.journal-shadow-rig.is-closed::after {
+  left: 26%;
+  width: 48%;
+  height: 48px;
+  filter: blur(12px);
+}
+
+/* Book Staging */
+.journal-book {
+  position: relative;
+  width: var(--book-width);
+  height: var(--book-height);
+  display: flex;
+  transform-style: preserve-3d;
+  transform: rotateX(10deg) rotateY(-0.5deg);
+  transition: transform var(--flip-duration) var(--flip-ease);
+  z-index: 1;
+}
+
+/* When book is closed, center the right cover on screen */
+.journal-book.is-closed {
+  transform: rotateX(10deg) rotateY(-0.5deg) translateX(var(--closed-book-offset));
+}
+
+/* Base static spreads (Left and Right) */
+.page-half {
+  position: relative;
+  width: var(--page-width);
+  height: 100%;
+  background-color: var(--paper);
+  box-sizing: border-box;
+  overflow: hidden;
+  cursor: pointer;
+  transition: box-shadow 0.3s ease;
+}
+
+/* Left Stack */
+.left-stack {
+  border-radius: 12px 2px 2px 12px;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.06) 0%, rgba(255, 255, 255, 0.4) 10%, rgba(0, 0, 0, 0.01) 85%, rgba(0, 0, 0, 0.18) 100%),
+    radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.4) 0%, transparent 60%),
+    var(--paper);
+  box-shadow:
+    -1px 1px 0 var(--paper-cool),
+    -2px 2px 0 #CBC9C3,
+    -3px 3px 0 #C2C0B9,
+    -4px 4px 0 #BAB8B0,
+    -5px 5px 0 #B2B0A8,
+    -6px 6px 0 #A8A69E,
+    -8px 8px 12px rgba(20, 18, 14, 0.22),
+    -16px 14px 28px rgba(20, 18, 14, 0.14);
+  border-left: 1px solid rgba(255, 255, 255, 0.5);
+  transition: opacity 0.5s ease;
+}
+
+.left-stack:hover:not(.disabled) {
+  box-shadow:
+    -1px 1px 0 var(--paper-cool),
+    -3px 3px 0 #CBC9C3,
+    -5px 5px 0 #C2C0B9,
+    -8px 8px 16px rgba(20, 18, 14, 0.26),
+    -18px 16px 32px rgba(20, 18, 14, 0.18);
+}
+
+.journal-book.is-closed .left-stack {
+  opacity: 0;
+  pointer-events: none;
+  cursor: default;
+}
+
+/* Right Stack */
+.right-stack {
+  border-radius: 2px 14px 14px 2px;
+  background:
+    linear-gradient(270deg, rgba(0, 0, 0, 0.06) 0%, rgba(255, 255, 255, 0.4) 10%, rgba(0, 0, 0, 0.01) 85%, rgba(0, 0, 0, 0.18) 100%),
+    radial-gradient(circle at 90% 20%, rgba(255, 255, 255, 0.4) 0%, transparent 60%),
+    var(--paper);
+  box-shadow:
+    1px 1px 0 var(--paper-cool),
+    2px 2px 0 #CBC9C3,
+    3px 3px 0 #C2C0B9,
+    4px 4px 0 #BAB8B0,
+    5px 5px 0 #B2B0A8,
+    6px 6px 0 #A8A69E,
+    7px 7px 0 #A09E96,
+    8px 8px 14px rgba(20, 18, 14, 0.26),
+    16px 14px 30px rgba(20, 18, 14, 0.16);
+  border-right: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.right-stack:hover:not(.disabled) {
+  box-shadow:
+    1px 1px 0 var(--paper-cool),
+    3px 3px 0 #CBC9C3,
+    5px 5px 0 #C2C0B9,
+    8px 8px 18px rgba(20, 18, 14, 0.3),
+    18px 16px 34px rgba(20, 18, 14, 0.2);
+}
+
+.right-stack.disabled,
+.left-stack.disabled {
+  cursor: default;
+}
+
+/* Paper Grain Texture Overlay */
+.paper-grain {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(var(--ink) 0.65px, transparent 0.65px);
+  background-size: 14px 14px;
+  opacity: 0.04;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  z-index: 10;
+}
+
+/* Ruled Grid Lines */
+.page-grid {
+  position: absolute;
+  inset: 0;
+  background-size: 24px 24px;
+  background-image:
+    linear-gradient(to right, var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   NATURAL 3D FLIPPING LEAF
+   ========================================================================== */
+
+.flipping-leaf {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: var(--page-width);
+  height: 100%;
+  transform-style: preserve-3d;
+  transform-origin: 0% 50%;
+  pointer-events: none;
+  z-index: 30;
+  transition: transform var(--flip-duration) var(--flip-ease);
+}
+
+.flipping-leaf.flipped {
+  transform: rotateY(-180deg);
+}
+
+.leaf-face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  background-color: var(--paper);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+}
+
+.leaf-face.front {
+  border-radius: 2px 14px 14px 2px;
+  background:
+    linear-gradient(270deg, rgba(0, 0, 0, 0.06) 0%, rgba(255, 255, 255, 0.4) 10%, rgba(0, 0, 0, 0.01) 85%, rgba(0, 0, 0, 0.18) 100%),
+    var(--paper);
+  box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.08);
+  z-index: 2;
+}
+
+.leaf-face.back {
+  border-radius: 14px 2px 2px 14px;
+  transform: rotateY(180deg);
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.06) 0%, rgba(255, 255, 255, 0.4) 10%, rgba(0, 0, 0, 0.01) 85%, rgba(0, 0, 0, 0.18) 100%),
+    var(--paper);
+  box-shadow: -2px 2px 8px rgba(0, 0, 0, 0.08);
+  z-index: 1;
+}
+
+.leaf-shading {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 15;
+  transition: opacity 0.3s ease;
+  opacity: 0;
+}
+
+.leaf-face.front .leaf-shading {
+  background: linear-gradient(to right,
+      rgba(0, 0, 0, 0.36) 0%,
+      rgba(0, 0, 0, 0.12) 20%,
+      rgba(255, 255, 255, 0.35) 55%,
+      rgba(0, 0, 0, 0.08) 85%,
+      rgba(0, 0, 0, 0.2) 100%);
+}
+
+.leaf-face.back .leaf-shading {
+  background: linear-gradient(to left,
+      rgba(0, 0, 0, 0.36) 0%,
+      rgba(0, 0, 0, 0.12) 20%,
+      rgba(255, 255, 255, 0.35) 55%,
+      rgba(0, 0, 0, 0.08) 85%,
+      rgba(0, 0, 0, 0.2) 100%);
+}
+
+.flipping-leaf.is-animating .leaf-shading {
+  opacity: 0.8;
+}
+
+.under-page-shadow {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: var(--page-width);
+  pointer-events: none;
+  z-index: 25;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.under-page-shadow.left-target {
+  left: 0;
+  background: linear-gradient(to left, rgba(0, 0, 0, 0.24) 0%, rgba(0, 0, 0, 0.06) 40%, transparent 80%);
+}
+
+.under-page-shadow.right-target {
+  right: 0;
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.24) 0%, rgba(0, 0, 0, 0.06) 40%, transparent 80%);
+}
+
+.flipping-leaf.is-animating~.under-page-shadow {
+  opacity: 1;
+}
+
+/* ==========================================================================
+   SPIRAL BINDING WIRE RIG
+   ========================================================================== */
+
+.journal-spine-rig {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(50% - (var(--spiral-width) / 2));
+  width: var(--spiral-width);
+  z-index: 40;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  align-items: center;
+}
+
+.spine-gutter-shadow {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -24px;
+  right: -24px;
+  background: radial-gradient(ellipse at 50% 50%, rgba(0, 0, 0, 0.4) 0%, rgba(0, 0, 0, 0.14) 50%, transparent 80%);
+  z-index: 1;
+}
+
+.spiral-coil {
+  position: relative;
+  width: 44px;
+  height: 22px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.punch-hole {
+  position: absolute;
+  width: 8px;
+  height: 12px;
+  border-radius: 4px;
+  background: #181715;
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.85),
+    0 1px 1px rgba(255, 255, 255, 0.7);
+  top: 5px;
+}
+
+.punch-hole.left {
+  left: 4px;
+}
+
+.punch-hole.right {
+  right: 4px;
+}
+
+.spiral-wire {
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  top: 3px;
+  height: 14px;
+  border-radius: 9px;
+  background: linear-gradient(180deg,
+      #7a7977 0%,
+      #ffffff 22%,
+      #9c9a96 45%,
+      #3b3a38 78%,
+      #1d1c1a 100%);
+  box-shadow:
+    0 4px 6px rgba(0, 0, 0, 0.45),
+    inset 0 1px 1px rgba(255, 255, 255, 0.8);
+  transform: rotate(-10deg);
+}
+
+.spiral-wire::before {
+  content: '';
+  position: absolute;
+  top: 1px;
+  left: 10%;
+  right: 10%;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 2px;
+}
+
+/* ==========================================================================
+   PAGE CONTENT WRAPPER & ELEMENTS
+   ========================================================================== */
+
+.page-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 40px 38px 36px 38px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  z-index: 5;
+}
+
+.washi-tape {
+  position: absolute;
+  height: 26px;
+  background-color: var(--lavender);
+  opacity: 0.88;
+  mix-blend-mode: multiply;
+  box-shadow: 0 1px 3px rgba(30, 20, 20, 0.18);
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.95);
+  clip-path: polygon(0% 0%, 3% 45%, 0% 100%,
+      97% 100%, 100% 55%, 98% 0%);
+}
+
+.washi-tape.kraft {
+  background-color: var(--kraft);
+  color: var(--ink);
+  opacity: 0.92;
+}
+
+.washi-tape.translucent {
+  background: rgba(146, 144, 181, 0.6);
+  backdrop-filter: blur(1px);
+}
+
+/* Handwritten Title (Pages 0 through 5) */
+.handwritten-header {
+  margin: 0;
+  font-family: 'Caveat', cursive;
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+  line-height: 1.05;
+}
+
+.handwritten-header span {
+  color: var(--lavender);
+}
+
+/* Handwritten Body Text (Pages 1 through 5) */
+.handwritten-body {
+  font-family: 'Caveat', cursive;
+  font-size: 22px;
+  line-height: 1.35;
+  color: var(--ink);
+  margin-top: 10px;
+  margin-bottom: 0;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  max-width: 400px;
+}
+
+/* Taped Sketch / Polaroid Image Styling */
+.page-sketch-wrap {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  flex: 1;
+}
+
+.page-sketch-img {
+  width: 100%;
+  max-height: 350px;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 20px rgba(20, 18, 14, 0.18));
+  transition: transform 0.3s ease;
+  border-radius: 2px;
+}
+
+.page-sketch-img:hover {
+  transform: scale(1.03) rotate(-0.5deg);
+}
+
+/* UI / UX Page Illustration */
+.page-uiux-wrap {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  flex: 1;
+}
+
+.page-uiux-img {
+  width: 100%;
+  max-height: 340px;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 18px rgba(20, 18, 14, 0.16));
+  transition: transform 0.3s ease;
+  border-radius: 2px;
+}
+
+.page-uiux-img:hover {
+  transform: scale(1.03) rotate(0.8deg);
+}
+
+/* Digital Marketing & Social Media Image Styling */
+.page-marketing-wrap {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  flex: 1;
+}
+
+.page-marketing-img {
+  width: 100%;
+  max-height: 340px;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 18px rgba(20, 18, 14, 0.16));
+  transition: transform 0.3s ease;
+  border-radius: 2px;
+}
+
+.page-marketing-img:hover {
+  transform: scale(1.03) rotate(-0.5deg);
+}
+
+/* ==========================================================================
+   AI DUAL STICKY NOTES + ROBOT HAND STICKER
+   ========================================================================== */
+
+.ai-stickies-container {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  width: 100%;
+  flex: 1;
+  margin-top: 6px;
+  justify-content: space-around;
+}
+
+/* Row 1: Top Sticky Note + Robot Hand on its right */
+.ai-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 10px;
+}
+
+.ai-sticky-item.sticky-top {
+  transform: rotate(-3deg);
+  z-index: 2;
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.ai-sticky-item.sticky-top .ai-sticky-img {
+  width: 205px;
+  max-height: 185px;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 18px rgba(20, 18, 14, 0.18));
+}
+
+/* Robot Hand Sticker placed right of the top sticky note */
+.ai-sticker-robot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(3.5deg);
+  z-index: 3;
+  margin-right: 6px;
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  cursor: pointer;
+}
+
+.ai-robot-img {
+  width: 145px;
+  max-height: 165px;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 14px rgba(20, 18, 14, 0.16));
+}
+
+.ai-sticker-robot:hover {
+  transform: scale(1.1) rotate(0deg);
+}
+
+/* Bottom Sticky Note: Moved more towards left and slightly bigger */
+.ai-sticky-item.sticky-bottom {
+  align-self: center;
+  margin-right: 65px;
+  /* Shifted towards the left side */
+  margin-top: -14px;
+  transform: rotate(2.5deg);
+  z-index: 4;
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.ai-sticky-item.sticky-bottom .ai-sticky-img {
+  width: 215px;
+  /* Slightly bigger */
+  max-height: 205px;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 24px rgba(20, 18, 14, 0.22));
+}
+
+.ai-sticky-item:hover {
+  transform: scale(1.06) rotate(0deg) !important;
+  z-index: 10;
+}
+
+/* ==========================================================================
+   SEO 3-STICKER SCATTERED COLLAGE
+   ========================================================================== */
+
+.seo-stickers-grid {
+  position: relative;
+  width: 100%;
+  flex: 1;
+  min-height: 350px;
+  margin-top: 8px;
+}
+
+.seo-sticker {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), z-index 0.2s ease;
+  cursor: pointer;
+}
+
+.seo-sticker img {
+  width: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 14px rgba(20, 18, 14, 0.16));
+  transition: filter 0.3s ease;
+}
+
+/* 1. SEO Goals: Moved to place of laptop (top-right), significantly bigger, tilted to left diagonal */
+.seo-sticker.sticker-goals {
+  top: 6px;
+  right: 12px;
+  transform: rotate(-6.5deg);
+  z-index: 3;
+}
+
+.seo-sticker.sticker-goals img {
+  width: 220px;
+  max-width: 230px;
+  max-height: 165px;
+}
+
+/* 2. Laptop: Moved down and to the left side */
+.seo-sticker.sticker-laptop {
+  top: 115px;
+  left: 10px;
+  transform: rotate(4deg);
+  z-index: 2;
+}
+
+.seo-sticker.sticker-laptop img {
+  width: 175px;
+  max-width: 180px;
+  max-height: 130px;
+}
+
+/* 3. SEO Search Image: Moved to where strategies was (bottom-right) */
+.seo-sticker.sticker-search {
+  bottom: 12px;
+  right: 16px;
+  transform: rotate(-4.5deg);
+  z-index: 4;
+}
+
+.seo-sticker.sticker-search img {
+  width: 165px;
+  max-width: 170px;
+  max-height: 125px;
+}
+
+.seo-sticker:hover {
+  transform: scale(1.1) rotate(0deg) !important;
+  z-index: 20;
+}
+
+.seo-sticker:hover img {
+  filter: drop-shadow(0 14px 28px rgba(20, 18, 14, 0.28));
+}
+
+/* Cover Specifics */
+.cover-title-handwritten {
+  font-family: 'Caveat', cursive;
+  font-size: 64px;
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+  margin: 0;
+  transform: rotate(-1.5deg);
+}
+
+.cover-title-handwritten span {
+  color: var(--lavender);
+}
+
+.cover-subtitle-handwritten {
+  font-family: 'Caveat', cursive;
+  font-size: 23px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--muted);
+  margin-top: 14px;
+  margin-bottom: 0;
+  max-width: 360px;
+  transform: rotate(-0.5deg);
+}
+
+/* Technical System Blueprint Stamp */
+.cover-stamp {
+  align-self: flex-end;
+  margin-right: 18px;
+  width: 108px;
+  height: 108px;
+  color: rgba(35, 35, 35, 0.44);
+  transform: rotate(-6deg);
+  transition: transform 0.35s ease, color 0.35s ease;
+  user-select: none;
+}
+
+.cover-stamp:hover {
+  transform: rotate(-3deg) scale(1.06);
+  color: rgba(35, 35, 35, 0.72);
+}
+
+.stamp-svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 1px 2px rgba(20, 18, 14, 0.08));
+}
+
+/* Cover Bottom Row */
+.cover-bottom-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding-bottom: 4px;
+}
+
+.cover-prompt-handwritten {
+  font-family: 'Caveat', cursive;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.cover-prompt-handwritten:hover {
+  color: var(--ink);
+  transform: translateX(3px);
+}
+
+.cover-index-tag {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  padding: 4px 10px;
+  border: 1px solid rgba(35, 35, 35, 0.2);
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+/* Contact / Page 6 Modern Styles ('Space Grotesk') */
+.contact-header {
+  margin: 0;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  line-height: 1.15;
+}
+
+.contact-header span {
+  color: var(--lavender);
+}
+
+.contact-body {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 16.5px;
+  line-height: 1.65;
+  color: var(--ink);
+  margin-top: 24px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  max-width: 380px;
+}
+
+/* Contact Paper Note Card */
+.contact-note-card {
+  position: relative;
+  margin-top: 26px;
+  max-width: 380px;
+  padding: 24px 22px 20px 22px;
+  background: linear-gradient(175deg, #FAF8F2 0%, #F5F1E8 100%);
+  border-radius: 3px;
+  border: 1px solid rgba(35, 35, 35, 0.12);
+  box-shadow:
+    0 2px 6px rgba(20, 18, 14, 0.06),
+    0 10px 24px rgba(20, 18, 14, 0.12);
+  transform: rotate(-1.2deg);
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s ease;
+}
+
+.contact-note-card:hover {
+  transform: rotate(0deg) scale(1.02);
+  box-shadow:
+    0 4px 10px rgba(20, 18, 14, 0.09),
+    0 14px 28px rgba(20, 18, 14, 0.16);
+}
+
+.contact-note-card .note-tape {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%) rotate(0.8deg);
+  width: 75px;
+  height: 20px;
+  background: rgba(146, 144, 181, 0.45);
+  border-left: 2px dashed rgba(255, 255, 255, 0.35);
+  border-right: 2px dashed rgba(255, 255, 255, 0.35);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.contact-note-body {
+  margin: 0;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+/* Contact CTA Box Button */
+.contact-cta-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 26px;
+  padding: 13px 22px;
+  background: var(--ink);
+  color: #FAF9F6;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  border-radius: 6px;
+  border: 1px solid rgba(0, 0, 0, 0.85);
+  text-decoration: none;
+  cursor: pointer;
+  width: fit-content;
+  box-shadow: 0 4px 14px rgba(20, 18, 14, 0.16);
+  transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.contact-cta-box:hover {
+  background: #2E2D2B;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(20, 18, 14, 0.24);
+}
+
+.contact-cta-box .arrow {
+  transition: transform 0.25s ease;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.contact-cta-box:hover .arrow {
+  transform: translateX(4px);
+}
+
+.cover-emboss-border {
+  position: absolute;
+  inset: 14px;
+  border: 1.5px solid rgba(146, 144, 181, 0.55);
+  /* Lavender outer frame */
+  border-radius: 6px;
+  pointer-events: none;
+  box-shadow: inset 0 0 12px rgba(146, 144, 181, 0.08);
+}
+
+.cover-emboss-border::after {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 1.5px dashed rgba(146, 144, 181, 0.7);
+  /* Lavender inner stitched border */
+  border-radius: 3px;
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --book-width: 720px;
+    --book-height: 480px;
+    --page-width: 360px;
+    --closed-book-offset: -180px;
+  }
+
+  .cover-title-handwritten {
+    font-size: 50px;
+  }
+
+  .cover-subtitle-handwritten {
+    font-size: 19px;
+  }
+
+  .cover-stamp {
+    width: 82px;
+    height: 82px;
+    margin-right: 8px;
+  }
+
+  .handwritten-header {
+    font-size: 32px;
+  }
+
+  .handwritten-body {
+    font-size: 18px;
+    margin-top: 8px;
+  }
+
+  .page-sketch-img {
+    max-height: 220px;
+  }
+
+  .page-uiux-img {
+    max-height: 220px;
+  }
+
+  .page-marketing-img {
+    max-height: 220px;
+  }
+
+  .ai-sticky-item.sticky-top .ai-sticky-img {
+    width: 150px;
+  }
+
+  .ai-robot-img {
+    width: 110px;
+    max-height: 130px;
+  }
+
+  .ai-sticky-item.sticky-bottom .ai-sticky-img {
+    width: 150px;
+  }
+
+  .seo-stickers-grid {
+    min-height: 250px;
+  }
+
+  .seo-sticker.sticker-goals {
+    top: 4px;
+    right: 6px;
+  }
+
+  .seo-sticker.sticker-goals img {
+    width: 155px;
+    max-width: 160px;
+    max-height: 120px;
+  }
+
+  .seo-sticker.sticker-laptop {
+    top: 85px;
+    left: 6px;
+  }
+
+  .seo-sticker.sticker-laptop img {
+    width: 125px;
+    max-width: 130px;
+    max-height: 95px;
+  }
+
+  .seo-sticker.sticker-search {
+    bottom: 8px;
+    right: 10px;
+  }
+
+  .seo-sticker.sticker-search img {
+    width: 120px;
+    max-width: 125px;
+    max-height: 90px;
+  }
+
+  .contact-note-card {
+    margin-top: 14px;
+    padding: 16px 14px 14px 14px;
+  }
+
+  .contact-note-body {
+    font-size: 14px;
+  }
+
+  .contact-cta-box {
+    margin-top: 16px;
+    padding: 10px 18px;
+    font-size: 13.5px;
+  }
+}
+
+/* ==========================================================================
+   MOBILE VIEWPORT & SINGLE-PAGE SPIRAL JOURNAL (<= 768px)
+   ========================================================================== */
+
+/* Hidden on desktop/tablet by default */
+.mobile-journal {
+  display: none;
+}
+
+@media (max-width: 768px) {
+
+  /* Completely hide desktop layout on mobile */
+  .desktop-journal {
+    display: none !important;
+  }
+
+  /* Show mobile single-page view */
+  .mobile-journal {
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 100vw;
+    box-sizing: border-box;
+    padding: 10px 6px;
+    user-select: none;
+    touch-action: pan-y;
+  }
+
+  /* Snug, authentic notebook dimensions */
+  .mobile-book-card {
+    position: relative;
+    width: min(90vw, 360px);
+    height: clamp(460px, 128vw, 500px);
+    background-color: var(--paper);
+    border-radius: 4px 14px 14px 4px;
+    box-shadow:
+      1px 1px 0 var(--paper-cool),
+      2px 2px 0 #CBC9C3,
+      3px 3px 0 #C2C0B9,
+      5px 8px 18px rgba(20, 18, 14, 0.22),
+      10px 14px 28px rgba(20, 18, 14, 0.12);
+    display: flex;
+    overflow: hidden;
+    box-sizing: border-box;
+  }
+
+  /* Left Spiral Rig for Option A */
+  .mobile-spine-rig {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 32px;
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.12) 0%, rgba(0, 0, 0, 0.04) 65%, transparent 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    align-items: center;
+    z-index: 30;
+    pointer-events: none;
+  }
+
+  .mobile-spiral-coil {
+    position: relative;
+    width: 26px;
+    height: 12px;
+  }
+
+  .mobile-punch-hole {
+    position: absolute;
+    left: 10px;
+    top: 2px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #141414;
+    box-shadow: inset 1px 1px 2px rgba(0, 0, 0, 0.85);
+  }
+
+  .mobile-spiral-wire {
+    position: absolute;
+    left: 1px;
+    top: 2px;
+    width: 18px;
+    height: 7px;
+    border: 2px solid #8e8d88;
+    border-right: none;
+    border-radius: 8px 0 0 8px;
+    background: linear-gradient(180deg, #e0ded6 0%, #888680 50%, #504f4b 100%);
+    box-shadow: 1px 2px 3px rgba(0, 0, 0, 0.35);
+  }
+
+  /* Mobile Page Body & Inner Padding */
+  .mobile-page-body {
+    position: relative;
+    flex: 1;
+    height: 100%;
+    padding-left: 26px;
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+
+  .mobile-page-body .page-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    padding: 22px 18px 18px 18px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    z-index: 15;
+  }
+
+  .mobile-page-transition {
+    animation: mobilePageFadeIn 0.28s cubic-bezier(0.2, 0.8, 0.25, 1);
+  }
+
+  @keyframes mobilePageFadeIn {
+    from {
+      opacity: 0.35;
+      transform: translateX(12px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  /* ==========================================================================
+     HIDE ALL ARTWORK, IMAGES, & STICKERS ON MOBILE (TEXT-ONLY FOCUS)
+     ========================================================================== */
+  .mobile-journal .page-sketch-wrap,
+  .mobile-journal .page-uiux-wrap,
+  .mobile-journal .page-marketing-wrap,
+  .mobile-journal .ai-stickies-container,
+  .mobile-journal .ai-sticky-stack,
+  .mobile-journal .ai-top-row,
+  .mobile-journal .ai-sticky-item,
+  .mobile-journal .ai-sticker-robot,
+  .mobile-journal .seo-stickers-grid {
+    display: none !important;
+  }
+
+  /* Center the inner wrappers vertically on mobile (excluding cover emboss border) */
+  .mobile-journal .page-inner>div:not(.cover-emboss-border) {
+    height: 100% !important;
+    width: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: center !important;
+    text-align: center !important;
+    box-sizing: border-box;
+    position: relative !important;
+  }
+
+  .mobile-journal .page-inner>div>div:first-child {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  /* ==========================================================================
+     BIGGER, BOLD, CENTERED EDITORIAL TYPOGRAPHY
+     ========================================================================== */
+
+  /* Washi Tape Number Slips: Pinned to Top Right on mobile */
+  .mobile-journal .washi-tape {
+    position: absolute !important;
+    top: 14px !important;
+    right: 16px !important;
+    left: auto !important;
+    margin: 0 !important;
+    height: 24px;
+    font-size: 12.5px;
+    letter-spacing: 1.5px;
+    padding: 0 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transform: rotate(1.5deg) !important;
+    z-index: 25;
+  }
+
+  /* Cover brand tape (STELLYX) stays at top-left */
+  .mobile-journal .page-inner>div:has(.cover-title-handwritten) .washi-tape {
+    right: auto !important;
+    left: 16px !important;
+    transform: rotate(-2deg) !important;
+  }
+
+  /* Large Handwritten Heading */
+  .mobile-journal .handwritten-header {
+    font-size: 34px !important;
+    line-height: 1.15;
+    margin: 0 0 16px 0 !important;
+    text-align: center;
+    letter-spacing: -0.3px;
+  }
+
+  .mobile-journal .handwritten-header span {
+    color: var(--lavender);
+  }
+
+  /* Large, Expressive Handwritten Body */
+  .mobile-journal .handwritten-body {
+    font-size: 19.5px !important;
+    line-height: 1.5;
+    margin: 0 !important;
+    text-align: center;
+    color: #2b2a28;
+    max-width: 295px;
+  }
+
+  /* ==========================================================================
+     COVER PAGE POLISH (MOBILE ONLY)
+     ========================================================================== */
+  /* Remove the squished empty dashed box on mobile */
+  .mobile-journal .cover-emboss-border,
+  .mobile-journal .page-inner .cover-emboss-border,
+  .mobile-journal div.cover-emboss-border {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    height: 0 !important;
+    width: 0 !important;
+    position: absolute !important;
+    pointer-events: none !important;
+  }
+
+  .mobile-journal .cover-emboss-border::after,
+  .mobile-journal div.cover-emboss-border::after {
+    display: none !important;
+    border: none !important;
+    content: none !important;
+  }
+
+  /* Ensure cover content fills the mobile card properly */
+  .mobile-journal .page-inner>div:has(.cover-title-handwritten) {
+    height: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    padding: 8px 4px 4px 4px !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Brand tape at top left */
+  .mobile-journal .page-inner>div:has(.cover-title-handwritten) .washi-tape {
+    position: static !important;
+    align-self: flex-start !important;
+    margin: 0 0 8px 4px !important;
+    transform: rotate(-2deg) !important;
+  }
+
+  /* Override large 64px desktop margin on mobile */
+  .mobile-journal .page-inner div[style*="margin-top: 64px"],
+  .mobile-journal .page-inner div[style*="marginTop: '64px'"],
+  .mobile-journal .page-inner div[style*="marginTop: 64px"] {
+    margin-top: 10px !important;
+  }
+
+  .mobile-journal .cover-title-handwritten {
+    font-size: 42px !important;
+    line-height: 1.05 !important;
+    margin: 0 !important;
+    text-align: center !important;
+  }
+
+  .mobile-journal .cover-title-handwritten span {
+    color: var(--lavender) !important;
+  }
+
+  .mobile-journal .cover-subtitle-handwritten {
+    font-size: 16.5px !important;
+    line-height: 1.45 !important;
+    margin: 10px auto 0 auto !important;
+    color: var(--muted) !important;
+    max-width: 275px !important;
+    text-align: center !important;
+  }
+
+  .mobile-journal .cover-stamp {
+    width: 66px !important;
+    height: 66px !important;
+    margin: 12px auto !important;
+    opacity: 0.85 !important;
+  }
+
+  .mobile-journal .cover-bottom-row {
+    width: 100% !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    margin-top: auto !important;
+    padding-bottom: 2px !important;
+  }
+
+  .mobile-journal .cover-prompt-handwritten {
+    font-size: 16px !important;
+  }
+
+  /* ==========================================================================
+     PAGE 06 (CONTACT PAGE)
+     ========================================================================== */
+  .mobile-journal .contact-header {
+    font-size: 29px !important;
+    text-align: center;
+    margin: 0 0 14px 0 !important;
+  }
+
+  .mobile-journal .contact-note-card {
+    width: 100%;
+    margin: 10px 0 16px 0;
+    padding: 18px 14px;
+    text-align: center;
+    box-sizing: border-box;
+  }
+
+  .mobile-journal .contact-note-body {
+    font-size: 15.5px !important;
+    line-height: 1.48;
+    text-align: center;
+  }
+
+  .mobile-journal .contact-cta-box {
+    margin: 0 auto;
+    width: 90%;
+    max-width: 260px;
+    padding: 12px 18px;
+    font-size: 14.5px;
+    justify-content: center;
+  }
+
+  /* ==========================================================================
+     MOBILE NAVIGATION CONTROLS
+     ========================================================================== */
+  .mobile-nav-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 12px;
+    z-index: 20;
+  }
+
+  .mobile-nav-btn {
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 15px;
+    color: var(--ink);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+    transition: transform 0.15s ease, background 0.15s ease;
+  }
+
+  .mobile-nav-btn:active {
+    transform: scale(0.92);
+  }
+
+  .mobile-nav-btn:disabled {
+    opacity: 0.25;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .mobile-dots {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .mobile-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    transition: all 0.25s ease;
+  }
+
+  .mobile-dot.active {
+    width: 20px;
+    border-radius: 10px;
+    background: #252422;
+  }
+
+  .mobile-swipe-hint {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 6px;
+    opacity: 0.75;
+  }
+}
