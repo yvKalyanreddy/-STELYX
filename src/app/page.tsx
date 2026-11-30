@@ -2,6 +2,10 @@
 import Link from "next/link";
 import Image from "next/image";
 import ScrapbookJournal from './ScrapbookJournal';
+import StagesSection from './StagesSection';
+
+const SHOW_IMPACT_SECTION = false;
+const SHOW_WORK_SECTION = false;
 
 export default function Home() {
   return (
@@ -9,21 +13,21 @@ export default function Home() {
       
 
       <nav className="nav" aria-label="Main navigation">
-        <Link className="brand" href="/" aria-label="STELYX home">
+        <Link className="brand" href="/" aria-label="STELLYX home">
           <span className="brand-mark">✳</span>
-          <span>STELYX</span>
+          <span>STELLYX</span>
         </Link>
 
         <div className="nav-links">
-          <a href="#work">Work</a>
-          <a href="#services">Services</a>
-          <a href="#about">About</a>
-          <a href="#insights">Insights</a>
+          <Link href="/">Work</Link>
+          <Link href="/services">Services</Link>
+          <Link href="/about">About</Link>
+          {SHOW_IMPACT_SECTION && <Link href="/#insights">Insights</Link>}
         </div>
 
         <a
           className="nav-cta"
-          href="mailto:hello@stelyx.com"
+          href="/about#project-enquiry"
           aria-label="Let's Talk"
         >
           <Image
@@ -79,7 +83,7 @@ export default function Home() {
               Explore our work <span aria-hidden="true">→</span>
             </a>
 
-            <a className="text-link" href="mailto:hello@stelyx.com">
+            <a className="text-link" href="/about#project-enquiry">
               Start your project
             </a>
           </div>
@@ -351,6 +355,7 @@ export default function Home() {
         </div>
       </section>
 
+      {SHOW_IMPACT_SECTION && (
       <section className="impact section" id="insights">
         <div className="impact-copy">
           <p className="eyebrow">AIM HIGH. MAKE IT MATTER.</p>
@@ -369,51 +374,11 @@ export default function Home() {
           <p>Let&apos;s make something meaningful together.</p>
         </div>
       </section>
+      )}
 
-      <section className="stages section" id="stages">
-        <div className="stages-content">
-          <div className="stages-heading">
-            <p className="eyebrow">TAILORED DIGITAL SOLUTIONS</p>
-            <h2>Built For Businesses<br /><span>At Different Stages</span></h2>
-            <p className="stages-highlight">
-              Your business isn&apos;t like everyone else&apos;s. Your software shouldn&apos;t be either.
-            </p>
-            <p className="stages-desc">
-              Whether taking your first steps or scaling operations, we design and build solutions crafted specifically for where your business stands today.
-            </p>
-          </div>
-          <div className="notepad-container">
-            <div className="ruled-notepad">
-              <div className="spiral-edge" aria-hidden="true">
-                {[...Array(8)].map((_, i) => (
-                  <span className="punch-hole" key={i}></span>
-                ))}
-              </div>
-              <div className="notepad-clip" aria-hidden="true">
-                <span className="clip-loop-outer"></span>
-                <span className="clip-loop-inner"></span>
-              </div>
-              <div className="notepad-tape-top" aria-hidden="true"></div>
-              <ol className="ruled-list">
-                {[
-                  "Small Businesses",
-                  "Startups",
-                  "Local Businesses",
-                  "Professionals",
-                  "Growing Companies",
-                  "Individuals & Creators"
-                ].map((title, index) => (
-                  <li className="ruled-item" key={title}>
-                    <span className="ruled-num">0{index + 1}</span>
-                    <span className="ruled-title">{title}</span>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          </div>
-        </div>
-      </section>
+      <StagesSection />
 
+      {SHOW_WORK_SECTION && (
       <section className="work section" id="work">
         <div className="work-header">
           <div className="work-title-wrap">
@@ -477,6 +442,7 @@ export default function Home() {
           </div>
         </div>
       </section>
+      )}
 
       <section className="conversation-section" aria-label="Start a conversation">
         <div className="conversation-copy">
@@ -484,7 +450,7 @@ export default function Home() {
           <h2>Have an idea? <span>Let&apos;s build it.</span></h2>
           <p>Tell us what you&apos;re trying to create, and we&apos;ll help you figure out the right way forward.</p>
         </div>
-        <a className="conversation-cta" href="mailto:hello@stelyx.com">
+        <a className="conversation-cta" href="/about#project-enquiry">
           Start a conversation <span aria-hidden="true">↗</span>
         </a>
       </section>
@@ -492,9 +458,9 @@ export default function Home() {
       <footer className="footer">
         <div className="footer-bottom">
           <Link className="brand" href="/">
-            <span className="brand-mark">✳</span><span>STELYX</span>
+            <span className="brand-mark">✳</span><span>STELLYX</span>
           </Link>
-          <span>© {new Date().getFullYear()} STELYX. Built with intention.</span>
+          <span>© {new Date().getFullYear()} STELLYX. Built with intention.</span>
         </div>
       </footer>
     </main>
