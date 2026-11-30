@@ -1,6 +1,18 @@
 'use client';
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, type ReactNode, type TouchEvent } from 'react';
 import './ScrapbookJournal.css';
+
+type JournalSpread = {
+  left: ReactNode;
+  right: ReactNode;
+};
+
+type FlipState = {
+  active: boolean;
+  isFlipped: boolean;
+  frontContent: ReactNode;
+  backContent: ReactNode;
+};
 
 /**
  * Natural Tactile Scrapbook Journal
@@ -14,7 +26,7 @@ export default function ScrapbookJournal() {
   const [currentSpread, setCurrentSpread] = useState(0);
   const [visualSpread, setVisualSpread] = useState(0);
   const [isTurning, setIsTurning] = useState(false);
-  const [flipState, setFlipState] = useState({
+  const [flipState, setFlipState] = useState<FlipState>({
     active: false,
     isFlipped: false,
     frontContent: null,
@@ -23,7 +35,7 @@ export default function ScrapbookJournal() {
 
   const totalSpreads = 4;
 
-  const spreads = [
+  const spreads: JournalSpread[] = [
     // Spread 0: Closed Cover (Handwritten)
     {
       left: null,
@@ -245,7 +257,7 @@ export default function ScrapbookJournal() {
     }
   ];
 
-  const turnToSpread = (targetIndex) => {
+  const turnToSpread = (targetIndex: number) => {
     if (targetIndex === currentSpread || isTurning) return;
     if (targetIndex < 0 || targetIndex >= totalSpreads) return;
 
@@ -304,7 +316,7 @@ export default function ScrapbookJournal() {
   };
 
   useEffect(() => {
-    const handleKeyDown = (e) => {
+    const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') handleRightClick();
       if (e.key === 'ArrowLeft' || e.key === 'PageUp') handleLeftClick();
     };
@@ -314,11 +326,16 @@ export default function ScrapbookJournal() {
 
   // Mobile single-page state & swipe handling
   const [mobilePage, setMobilePage] = useState(0);
-  const [touchStart, setTouchStart] = useState(null);
-  const [touchEnd, setTouchEnd] = useState(null);
+  const [touchStart, setTouchStart] = useState<number | null>(null);
+  const [touchEnd, setTouchEnd] = useState<number | null>(null);
 
-  const mobilePages = [
-    spreads[0].right?.props?.children ? spreads[0].right.props.children[1] : spreads[0].right,
+  const coverSpread = spreads[0].right;
+  const mobileCoverContent = React.isValidElement<{ children?: ReactNode }>(coverSpread)
+    ? React.Children.toArray(coverSpread.props.children)[1] ?? coverSpread
+    : coverSpread;
+
+  const mobilePages: ReactNode[] = [
+    mobileCoverContent,
     spreads[1].left,
     spreads[1].right,
     spreads[2].left,
@@ -327,12 +344,12 @@ export default function ScrapbookJournal() {
     spreads[3].right
   ];
 
-  const handleTouchStart = (e) => {
+  const handleTouchStart = (e: TouchEvent<HTMLDivElement>) => {
     setTouchStart(e.targetTouches[0].clientX);
     setTouchEnd(null);
   };
 
-  const handleTouchMove = (e) => {
+  const handleTouchMove = (e: TouchEvent<HTMLDivElement>) => {
     setTouchEnd(e.targetTouches[0].clientX);
   };
 
@@ -371,7 +388,7 @@ export default function ScrapbookJournal() {
               <div className="paper-grain" />
               <div className="page-grid" />
               <div className="page-inner">
-                {spreads[currentSpread].left}
+                {spreads[visualSpread < currentSpread ? visualSpread : currentSpread].left}
               </div>
             </div>
 
@@ -396,7 +413,7 @@ export default function ScrapbookJournal() {
               <div className="paper-grain" />
               <div className="page-grid" />
               <div className="page-inner">
-                {spreads[currentSpread].right}
+                {spreads[visualSpread > currentSpread ? visualSpread : currentSpread].right}
               </div>
             </div>
 

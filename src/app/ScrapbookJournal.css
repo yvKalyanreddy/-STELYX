@@ -353,8 +353,9 @@
 
 .punch-hole {
   position: absolute;
-  width: 8px;
-  height: 12px;
+  z-index: 0;
+  width: 10px;
+  height: 20px;
   border-radius: 4px;
   background: #181715;
   box-shadow:
@@ -369,10 +370,12 @@
 
 .punch-hole.right {
   right: 4px;
+  top: -2px;
 }
 
 .spiral-wire {
   position: absolute;
+  z-index: 1;
   left: 2px;
   right: 2px;
   top: 3px;
