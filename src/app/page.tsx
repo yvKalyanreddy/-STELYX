@@ -100,6 +100,16 @@ export default function Home() {
             ========================================================= */}
 
         {/* GROWTH IMAGE — sits above the laptop */}
+        
+        <Image
+          src="/collage/hero/laptop_base.png"
+          alt=""
+          width={1536}
+          height={1024}
+          className="hero-laptop-base"
+          priority
+        />
+
         <Image
           src="/collage/hero/note_hero.png"
           alt="Hand-drawn growth chart"
@@ -132,14 +142,14 @@ export default function Home() {
         />
 
         {/* BOT ILLUSTRATION */}
-        <Image
+        {/* <Image
           src="/collage/hero/bot_hero.png"
           alt="Hand-drawn friendly robot"
           width={467}
           height={474}
           sizes="(max-width: 768px) 22vw, 13vw"
           className="hero-bot"
-        />
+        /> */}
 
         {/* BUILD PAPER SCRAP */}
         <Image
@@ -224,20 +234,14 @@ export default function Home() {
 
           {/* CODE NOTE — keep this below the orange idea note */}
           <div className="code-sheet">
-            <span className="sheet-label">STUDIO / EXPERIMENT 001</span>
-            <pre>{`function build(idea) {
-  const curiosity = true;
-  const craft = "intentional";
-
-  return idea
-    .thinkBigger()
-    .buildWithCare()
-    .makeAnImpact();
-}`}</pre>
+            <span className="sheet-label">Secret Discount Code</span>
+            <pre>{`Enter this code for
+              a flat 10% discount!
+            ;)`}</pre>
           </div>
 
           {/* PURPLE CODE NOTE */}
-          <div className="purple-scrap">&lt;/&gt;</div>
+          {/* <div className="purple-scrap">&lt;/&gt;</div> */}
 
           {/* BLACK CAPTION NOTE */}
           <div className="hero-caption">
