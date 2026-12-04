@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
-import Link from "next/link";
+import Image from "next/image";
 import styles from "./AIChatbot.module.css";
 
 type ChatMessage = {
@@ -12,7 +12,7 @@ type ChatMessage = {
 
 const welcomeMessage: ChatMessage = {
   role: "assistant",
-  content: "Hi! I’m STELYX’s AI assistant. What are you looking to create or improve?",
+  content: "Hi! I’m STELLYX’s AI assistant. What are you looking to create or improve?",
 };
 
 const suggestions = [
@@ -104,8 +104,7 @@ export default function AIChatbot() {
             <div className={styles.identity}>
               <span className={styles.avatar} aria-hidden="true">✳</span>
               <div>
-                <h2>STELYX assistant</h2>
-                <p>Ask about services or your idea</p>
+                <h2>STELLYX BOT</h2>
               </div>
             </div>
             <div className={styles.headerActions}>
@@ -161,13 +160,6 @@ export default function AIChatbot() {
 
           {error && <p className={styles.error} role="alert">{error}</p>}
 
-          <div className={styles.enquiryLink}>
-            <span>Ready to discuss a project?</span>
-            <Link href="/about#about-enquiry" onClick={() => setIsOpen(false)}>
-              Start an enquiry <span aria-hidden="true">↗</span>
-            </Link>
-          </div>
-
           <form className={styles.composer} onSubmit={handleSubmit}>
             <label className={styles.visuallyHidden} htmlFor="stelyx-chat-message">
               Your message
@@ -188,23 +180,54 @@ export default function AIChatbot() {
               }}
             />
             <button type="submit" disabled={!draft.trim() || isLoading} aria-label="Send message">
-              ↑
+              <svg
+                aria-hidden="true"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M22 2 11 13M22 2 15 22l-4-9-9-4L22 2Z"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
             </button>
           </form>
           <p className={styles.disclaimer}>AI replies may be imperfect. Please don’t share sensitive details.</p>
         </section>
       )}
 
-      <button
-        className={styles.launcher}
-        type="button"
-        aria-label={isOpen ? "Close STELYX chat" : "Chat with STELYX"}
-        aria-expanded={isOpen}
-        onClick={() => setIsOpen((open) => !open)}
-      >
-        <span className={styles.launcherIcon} aria-hidden="true">{isOpen ? "×" : "✳"}</span>
-        <span>{isOpen ? "Close" : "Ask STELYX"}</span>
-      </button>
+      <div className={styles.launcherWrap}>
+        {!isOpen && (
+          <Image
+            src="/collage/chat/need-help-bubble.png"
+            alt=""
+            width={2624}
+            height={1618}
+            className={styles.speechBubble}
+          />
+        )}
+        <button
+          className={styles.launcher}
+          type="button"
+          aria-label={isOpen ? "Close STELYX chat" : "Chat with STELYX"}
+          aria-expanded={isOpen}
+          onClick={() => setIsOpen((open) => !open)}
+        >
+          <Image
+            src="/collage/chat/chat-icon.png"
+            alt=""
+            width={957}
+            height={768}
+            className={styles.launcherImage}
+          />
+        </button>
+      </div>
     </div>
   );
 }

@@ -36,7 +36,12 @@ Stop the development server with `Ctrl + C`.
 - `src/app/page.tsx` — homepage sections and content
 - `src/app/globals.css` — visual styling and responsive rules
 - `src/app/layout.tsx` — site metadata and root layout
+- `src/lib/chatbot/knowledge.ts` — information the AI assistant can use
 - `public/` — place generated images and textures here
+
+## AI chatbot API key
+
+The chatbot uses Groq. Copy `.env.example` to `.env.local` in the project root and replace `your_groq_api_key_here` with your Groq API key. Keep `.env.local` private and never commit it. The key is used only by the server API route.
 
 ## Asset folders
 

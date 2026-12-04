@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { CHATBOT_SYSTEM_PROMPT } from "@/lib/chatbot/knowledge";
+import { CHATBOT_SYSTEM_PROMPT } from "@/app/components/chatbot/knowledge";
 
 type ChatMessage = {
   role: "user" | "assistant";
@@ -50,7 +50,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "This conversation is too long. Please start a new chat." }, { status: 400 });
   }
 
-  const apiKey = process.env.OPENAI_API_KEY;
+  const apiKey = process.env.GROQ_API_KEY;
   if (!apiKey) {
     return NextResponse.json(
       { error: "The AI assistant is not configured yet. Please email hello@stelyx.com." },
@@ -60,21 +60,21 @@ export async function POST(request: Request) {
 
   let providerResponse: Response;
   try {
-    providerResponse = await fetch("https://api.openai.com/v1/chat/completions", {
+    providerResponse = await fetch("https://api.groq.com/openai/v1/chat/completions", {
       method: "POST",
       headers: {
         Authorization: `Bearer ${apiKey}`,
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        model: process.env.OPENAI_MODEL || "gpt-4o-mini",
+        model: process.env.GROQ_MODEL || "openai/gpt-oss-120b",
         messages: [{ role: "system", content: CHATBOT_SYSTEM_PROMPT }, ...messages],
         temperature: 0.6,
         max_tokens: 500,
       }),
     });
   } catch (error) {
-    console.error("Could not reach the OpenAI chat service.", error);
+    console.error("Could not reach the Groq chat service.", error);
     return NextResponse.json(
       { error: "The AI assistant is temporarily unavailable. Please try again shortly." },
       { status: 502 },
@@ -82,8 +82,7 @@ export async function POST(request: Request) {
   }
 
   if (!providerResponse.ok) {
-    const details = await providerResponse.text();
-    console.error(`OpenAI chat request failed (${providerResponse.status}): ${details}`);
+    console.error(`Groq chat request failed (${providerResponse.status}).`);
     return NextResponse.json(
       { error: "The AI assistant could not reply just now. Please try again shortly." },
       { status: 502 },
