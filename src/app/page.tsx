@@ -1,8 +1,10 @@
 /*  */
+"use client";
 import Link from "next/link";
 import Image from "next/image";
 import ScrapbookJournal from './ScrapbookJournal';
 import StagesSection from './StagesSection';
+import type { PointerEvent } from "react";
 
 const SHOW_IMPACT_SECTION = false;
 const SHOW_WORK_SECTION = false;
@@ -459,14 +461,109 @@ export default function Home() {
         </a>
       </section>
 
+      
+      
       <footer className="footer">
+        {/* PERMANENT HEXAGON BACKGROUND */}
+        <div className="footer-hex-grid" aria-hidden="true">
+          {Array.from({ length: 6 }, (_, row) => (
+            <div
+              className={`footer-hex-row ${row % 2 === 1 ? "offset" : ""}`}
+              key={row}
+            >
+              {Array.from(
+                { length: row % 2 === 1 ? 9 : 10 },
+                (_, col) => (
+                  <div className="footer-hex" key={col}>
+                    <svg viewBox="0 0 100 116" preserveAspectRatio="none">
+                      <polygon points="50,2 98,30 98,86 50,114 2,86 2,30" />
+                    </svg>
+                  </div>
+                )
+              )}
+            </div>
+          ))}
+        </div>
+        <div className="footer-main">
+
+          {/* LEFT: BRAND */}
+          <div className="footer-brand">
+            <Link className="brand" href="/">
+              <span className="brand-mark">✳</span>
+              <span>STELLYX</span>
+            </Link>
+
+            <div className="footer-address">
+              <h3>Address</h3>
+              <p>Your Office Address</p>
+              <p>Bengaluru, Karnataka, India</p>
+            </div>
+          </div>
+
+          {/* CENTRE: CONTACT */}
+          <div className="footer-contact">
+            <h3>Get in Touch</h3>
+
+            <a href="mailto:hello@example.com" className="footer-contact-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                <rect x="2.5" y="4" width="19" height="16" rx="1" />
+                <path d="m3 5 9 8 9-8" />
+              </svg>
+              <span>hello@example.com</span>
+            </a>
+
+            <a href="tel:+910000000000" className="footer-contact-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z" />
+              </svg>
+              <span>+91 00000 00000</span>
+            </a>
+          </div>
+
+          {/* RIGHT: SOCIALS */}
+          <div className="footer-socials">
+            <h3>Follow Us</h3>
+
+            <a href="#" aria-label="Instagram" className="footer-social-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                strokeWidth="1.7">
+                <rect x="3" y="3" width="18" height="18" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" />
+              </svg>
+            </a>
+
+            <a href="#" aria-label="LinkedIn" className="footer-social-link">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M5.2 3.5a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4ZM3.4 9.5H7v11H3.4v-11Zm5.8 0h3.5V11h.05c.5-.95 1.7-1.95 3.5-1.95 3.75 0 4.45 2.45 4.45 5.65v5.8h-3.65v-5.15c0-1.25-.02-2.85-1.75-2.85-1.75 0-2 1.35-2 2.75v5.25H9.2v-11Z" />
+              </svg>
+            </a>
+
+            <a href="#" aria-label="WhatsApp" className="footer-social-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.7a8.5 8.5 0 1 1 16.3-3.8Z" />
+                <path d="M8.5 8.5c.3-.6.6-.6.9-.6h.5c.2 0 .4.1.5.4l.8 1.8c.1.2.1.4-.1.6l-.6.7c-.2.2-.2.4 0 .7.6 1 1.4 1.7 2.4 2.3.3.2.5.2.7-.1l.8-.9c.2-.2.4-.3.6-.2l1.8.9c.3.1.4.3.4.5 0 .3-.2 1.3-.9 1.8-.6.5-1.4.7-2.3.5-1.1-.3-2.4-.9-3.7-2.1-1.2-1.1-2-2.5-2.3-3.6-.3-1 .1-2 .5-2.7Z" />
+              </svg>
+            </a>
+          </div>
+
+        </div>
+
+        {/* BOTTOM COPYRIGHT */}
         <div className="footer-bottom">
           <Link className="brand" href="/">
-            <span className="brand-mark">✳</span><span>STELLYX</span>
+            <span className="brand-mark">✳</span>
+            <span>STELLYX</span>
           </Link>
+
           <span>© {new Date().getFullYear()} STELLYX. Built with intention.</span>
         </div>
       </footer>
+
+
     </main>
   );
 }

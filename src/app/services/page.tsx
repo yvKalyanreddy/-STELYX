@@ -1,43 +1,23 @@
- "use client";
+
+"use client";
 
 import type { PointerEvent } from "react";
 import SiteFooter from "../components/SiteFooter";
 import SiteHeader from "../components/SiteHeader";
 
 export default function ServicesPage() {
-  const handleCardPointerMove = (event: PointerEvent<HTMLElement>) => {
-    const card = event.currentTarget;
-    const now = performance.now();
-    const previousX = Number(card.dataset.pointerX ?? event.clientX);
-    const previousY = Number(card.dataset.pointerY ?? event.clientY);
-    const previousTime = Number(card.dataset.pointerTime ?? now);
-    const elapsed = Math.max(now - previousTime, 8);
-    const distance = Math.hypot(event.clientX - previousX, event.clientY - previousY);
-    const pointerSpeed = distance / elapsed;
-    const strength = Math.min(2.2, Math.max(0.35, 0.35 + pointerSpeed * 1.05));
-    const duration = Math.min(1.45, Math.max(0.72, 1.45 - pointerSpeed * 0.42));
-
-    card.style.setProperty("--dangle-strength", strength.toFixed(2));
-    card.style.setProperty("--dangle-duration", `${duration.toFixed(2)}s`);
-    card.dataset.pointerX = String(event.clientX);
-    card.dataset.pointerY = String(event.clientY);
-    card.dataset.pointerTime = String(now);
-  };
-
+  // Start gentle swinging on hover.
   const handleCardPointerEnter = (event: PointerEvent<HTMLElement>) => {
     const card = event.currentTarget;
-    card.classList.remove("is-dangling-out");
-    card.dataset.pointerX = String(event.clientX);
-    card.dataset.pointerY = String(event.clientY);
-    card.dataset.pointerTime = String(performance.now());
+
+    card.classList.add("is-breezy");
   };
 
+  // Stop swinging and retain the current position.
   const handleCardPointerLeave = (event: PointerEvent<HTMLElement>) => {
     const card = event.currentTarget;
-    card.classList.add("is-dangling-out");
-    window.setTimeout(() => {
-      card.classList.remove("is-dangling-out");
-    }, 2250);
+
+    card.classList.remove("is-breezy");
   };
 
   const services = [
@@ -106,7 +86,6 @@ export default function ServicesPage() {
               className={`service-feature service-feature-${service.tone}`}
               key={service.title}
               onPointerEnter={handleCardPointerEnter}
-              onPointerMove={handleCardPointerMove}
               onPointerLeave={handleCardPointerLeave}
             >
               <span className="service-pin" aria-hidden="true" />
