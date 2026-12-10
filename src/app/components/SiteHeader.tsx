@@ -11,7 +11,7 @@ export default function SiteHeader({ active }: SiteHeaderProps) {
   return (
     <nav className="nav" aria-label="Main navigation">
       <Link className="brand" href="/" aria-label="STELLYX home">
-        <span className="brand-mark">✳</span>
+        <img className="brand-mark" src="/favicon.svg" alt="" width="26" height="26" />
         <span>STELLYX</span>
       </Link>
 

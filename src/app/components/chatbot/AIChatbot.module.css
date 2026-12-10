@@ -187,8 +187,8 @@
   padding: 6px 8px;
   border: 1px solid #cfc2d5;
   border-radius: 999px;
-  background: transparent;
-  color: #594b62;
+  background: #e9e0ef;
+  color: #493754;
   cursor: pointer;
   font: inherit;
   font-size: 11px;
@@ -198,11 +198,103 @@
 }
 
 .suggestion:hover:not(:disabled) {
-  background: #eee8f0;
+  background: #ded2e6;
 }
 
 .suggestion:disabled {
   cursor: wait;
+}
+
+.enquiryStart,
+.enquiryOption,
+.enquirySecondary,
+.enquiryCancel {
+  border: 1px solid #cfc2d5;
+  border-radius: 999px;
+  color: #594b62;
+  cursor: pointer;
+  font: inherit;
+  font-size: 11px;
+}
+
+.enquiryStart {
+  align-self: flex-start;
+  padding: 7px 11px;
+  border-color: #82708e;
+  background: #82708e;
+  color: #fff;
+}
+
+.enquiryOptions {
+  display: grid;
+  gap: 6px;
+  padding-top: 2px;
+}
+
+.enquiryOption {
+  padding: 7px 10px;
+  background: rgb(255 254 250 / 90%);
+  text-align: left;
+}
+
+.enquiryOption:hover:not(:disabled),
+.enquirySecondary:hover:not(:disabled),
+.enquiryCancel:hover:not(:disabled) {
+  background: #eee8f0;
+}
+
+.enquiryActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.reviewActions {
+  display: grid;
+  max-width: 300px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3px;
+}
+
+.reviewActions > button {
+  width: 100%;
+  min-height: 30px;
+  align-self: stretch;
+  justify-self: stretch;
+  padding: 3px 2px;
+  font-size: 9px;
+  text-align: center;
+}
+
+.enquirySecondary,
+.enquiryCancel {
+  padding: 6px 10px;
+  background: transparent;
+}
+
+.reviewActions .enquirySecondary {
+  border-color: #d3c5df;
+  background: #e9e0ef;
+  color: #493754;
+}
+
+.enquiryCancel {
+  align-self: flex-start;
+  justify-self: start;
+  width: fit-content;
+  padding: 4px 10px;
+  border-color: #d3c5df;
+  background: #e9e0ef;
+  color: #493754;
+  font-size: 10px;
+}
+
+.enquiryStart:disabled,
+.enquiryOption:disabled,
+.enquirySecondary:disabled,
+.enquiryCancel:disabled {
+  cursor: wait;
+  opacity: 0.65;
 }
 
 .typing {
@@ -295,7 +387,11 @@
 .launcher:focus-visible,
 .headerButton:focus-visible,
 .suggestion:focus-visible,
-.composer button:focus-visible {
+.composer button:focus-visible,
+.enquiryStart:focus-visible,
+.enquiryOption:focus-visible,
+.enquirySecondary:focus-visible,
+.enquiryCancel:focus-visible {
   outline: 3px solid #c48749;
   outline-offset: 3px;
 }

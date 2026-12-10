@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import SiteFooter from "../components/SiteFooter";
+import CommonFooter from "../components/CommonFooter";
 import SiteHeader from "../components/SiteHeader";
 import ProjectEnquiryForm from "./ProjectEnquiryForm";
 
@@ -202,7 +202,7 @@ export default function AboutPage() {
           </div>
 
           <div className="about-enquiry-layout">
-            <ProjectEnquiryForm recipient="hello@stelyx.com" />
+            <ProjectEnquiryForm />
 
             <aside className="about-contact-details" aria-label="Other ways to get in touch">
               <div className="about-whatsapp-note">
@@ -215,7 +215,7 @@ export default function AboutPage() {
                 <p className="about-contact-unavailable">
                   WhatsApp contact details aren&apos;t configured yet. Email us instead and we&apos;ll be in touch.
                 </p>
-                <a href="mailto:hello@stelyx.com" className="about-email-cta">
+                <a href="mailto:stellyxtechnologies@gmail.com" className="about-email-cta">
                   Email us instead <span aria-hidden="true">↗</span>
                 </a>
               </div>
@@ -223,7 +223,7 @@ export default function AboutPage() {
               <div className="about-contact-info">
                 <div>
                   <span className="about-contact-kicker">EMAIL</span>
-                  <a href="mailto:hello@stelyx.com">hello@stelyx.com</a>
+                  <a href="mailto:stellyxtechnologies@gmail.com">stellyxtechnologies@gmail.com</a>
                 </div>
                 <div>
                   <span className="about-contact-kicker">PHONE</span>
@@ -235,7 +235,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <SiteFooter />
+      <CommonFooter />
     </main>
   );
 }

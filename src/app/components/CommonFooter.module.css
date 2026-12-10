@@ -1,0 +1,319 @@
+.footer {
+  --hex-width: 92px;
+  --hex-height: 106.23px;
+  --hex-gap: 4px;
+  --hex-row-step: 83.14px;
+  --hex-row-offset: calc((var(--hex-width) + var(--hex-gap)) / 2);
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  isolation: isolate;
+  min-height: 260px;
+  overflow: hidden;
+  padding: 24px clamp(22px, 5.5vw, 82px) 18px;
+  background: #111318;
+  color: #f5f3ed;
+}
+
+.hexGrid {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hexRow {
+  display: flex;
+  flex: 0 0 var(--hex-row-step);
+  min-height: 0;
+  width: max-content;
+  column-gap: var(--hex-gap);
+}
+
+.offset {
+  margin-left: var(--hex-row-offset);
+}
+
+.hexagon {
+  display: block;
+  flex: 0 0 var(--hex-width);
+  width: var(--hex-width);
+  height: var(--hex-height);
+  pointer-events: auto;
+}
+
+.hexagon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.hexagon polygon {
+  fill: rgba(255, 255, 255, 0.012);
+  stroke: rgba(197, 200, 219, 0.16);
+  stroke-width: 1.2;
+  transition: fill 260ms ease, stroke 260ms ease, filter 260ms ease;
+}
+
+.hexagon[data-tone="0"]:hover polygon {
+  fill: rgba(196, 181, 253, 0.56);
+  stroke: #d3c7ff;
+  filter: drop-shadow(0 0 13px rgba(196, 181, 253, 0.56));
+}
+
+.hexagon[data-tone="1"]:hover polygon {
+  fill: rgba(167, 139, 250, 0.56);
+  stroke: #bda7ff;
+  filter: drop-shadow(0 0 13px rgba(167, 139, 250, 0.56));
+}
+
+.hexagon[data-tone="2"]:hover polygon {
+  fill: rgba(139, 92, 246, 0.56);
+  stroke: #a77bff;
+  filter: drop-shadow(0 0 13px rgba(139, 92, 246, 0.56));
+}
+
+.footerContent {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  min-height: 132px;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 24px;
+  pointer-events: none;
+}
+
+.getInTouch,
+.contactList,
+.socials {
+  min-width: 0;
+}
+
+.socials {
+  justify-self: end;
+}
+
+.eyebrow,
+.socialLabel,
+.contactLabel {
+  display: block;
+  margin: 0 0 10px;
+  color: rgba(245, 243, 237, 0.82);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+
+.getInTouch h2 {
+  margin: 0;
+  color: #f5f3ed;
+  font-size: clamp(24px, 2.4vw, 32px);
+  font-weight: 500;
+}
+
+.contactList {
+  display: grid;
+  gap: 16px;
+}
+
+.contactItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.contactEmoji {
+  width: 32px;
+  flex: 0 0 32px;
+  color: #c4b5fd;
+  font-family: "Segoe UI Symbol", sans-serif;
+  font-size: 26px;
+  line-height: 1;
+}
+
+.contactLabel {
+  margin-bottom: 4px;
+  font-size: 10px;
+}
+
+.contactValue {
+  display: block;
+  color: rgba(245, 243, 237, 0.96);
+  font-size: 15px;
+}
+
+.socialLabel {
+  margin-bottom: 14px;
+}
+
+.socialButtons {
+  display: flex;
+  gap: 10px;
+}
+
+.socialButton {
+  display: inline-flex;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(245, 243, 237, 0.28);
+  border-radius: 50%;
+  background: rgba(17, 19, 24, 0.5);
+  color: #f5f3ed;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: color 180ms ease, border-color 180ms ease, background 180ms ease, transform 180ms ease;
+}
+
+.socialButton:hover {
+  transform: translateY(-2px);
+  border-color: #bda7ff;
+  background: rgba(189, 167, 255, 0.16);
+  color: #d3c7ff;
+}
+
+.socialButton:focus-visible {
+  outline: 2px solid #c4b5fd;
+  outline-offset: 3px;
+}
+
+.socialButton svg {
+  width: 23px;
+  height: 23px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.socialButton:nth-child(2) svg {
+  fill: currentColor;
+  stroke: none;
+}
+
+.socialButton .instagramDot {
+  fill: currentColor;
+  stroke: none;
+}
+
+.footerBottom {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+  display: flex;
+  min-height: 70px;
+  margin-top: auto;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  border-bottom: 1px solid rgba(245, 243, 237, 0.2);
+  padding-bottom: 12px;
+  color: rgba(245, 243, 237, 0.76);
+  font-size: 13px;
+}
+
+.brand {
+  display: inline-flex;
+  pointer-events: auto;
+  align-items: center;
+  gap: 10px;
+  color: #f5f3ed;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+}
+
+.brandMark {
+  display: block;
+  width: 28px;
+  height: 28px;
+}
+
+@media (max-width: 600px) {
+  .footer {
+    --hex-width: 72px;
+    --hex-height: 83.14px;
+    --hex-gap: 4px;
+    --hex-row-step: 65.82px;
+    --hex-row-offset: calc((var(--hex-width) + var(--hex-gap)) / 2);
+
+    min-height: 230px;
+    padding: 18px 22px 14px;
+  }
+
+  .footerBottom {
+    min-height: 62px;
+    align-items: flex-start;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 8px;
+    font-size: 12px;
+    padding-bottom: 12px;
+  }
+
+  .footerContent {
+    min-height: 0;
+    grid-template-columns: 1fr auto;
+    gap: 10px 12px;
+    padding: 8px 0 14px;
+  }
+
+  .getInTouch {
+    grid-column: 1 / -1;
+  }
+
+  .contactList {
+    gap: 6px;
+  }
+
+  .socials {
+    justify-self: end;
+  }
+
+  .socialLabel {
+    margin-bottom: 8px;
+  }
+
+  .socialButtons {
+    gap: 8px;
+  }
+
+  .socialButton {
+    width: 36px;
+    height: 36px;
+  }
+
+  .socialButton svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .contactEmoji {
+    width: 28px;
+    flex-basis: 28px;
+    font-size: 24px;
+  }
+
+  .getInTouch h2 {
+    font-size: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hexagon polygon {
+    transition: none;
+  }
+
+  .socialButton {
+    transition: none;
+  }
+}

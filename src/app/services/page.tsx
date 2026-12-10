@@ -1,8 +1,9 @@
 
 "use client";
 
+import Image from "next/image";
 import type { PointerEvent } from "react";
-import SiteFooter from "../components/SiteFooter";
+import CommonFooter from "../components/CommonFooter";
 import SiteHeader from "../components/SiteHeader";
 
 export default function ServicesPage() {
@@ -48,7 +49,7 @@ export default function ServicesPage() {
     },
   ];
 
-  const includedItems = [
+  const includedItems: { title: string; description: string }[] = [
     {
       title: "Responsive & Accessible Design",
       description: "",
@@ -125,9 +126,19 @@ export default function ServicesPage() {
 
       <section className="included-section section" aria-labelledby="included-title">
         <div className="included-heading">
-          <p className="eyebrow">WEBSITE PROJECT ESSENTIALS</p>
-          <h2 id="included-title">Included, <span>Not Upsold.</span></h2>
-          <p>The essentials that make a website ready for the real world come standard with every website project.</p>
+          <div className="included-heading-copy">
+            <p className="eyebrow">WEBSITE PROJECT ESSENTIALS</p>
+            <h2 id="included-title">Included, <span>Not Upsold.</span></h2>
+            <p>The essentials that make a website ready for the real world come standard with every website project.</p>
+          </div>
+          <Image
+            className="included-flight-art"
+            src="/collage/services/paper-plane-flight-path.png"
+            alt=""
+            width={1062}
+            height={370}
+            aria-hidden="true"
+          />
         </div>
 
         <ol className="included-grid">
@@ -143,23 +154,23 @@ export default function ServicesPage() {
         </ol>
       </section>
 
-      <section className="services-final-cta" aria-labelledby="services-cta-title">
-        <div className="services-final-copy">
+      <section className="conversation-section" aria-labelledby="services-cta-title">
+        <div className="conversation-copy">
           <p className="eyebrow">GOOD WORK STARTS WITH A CONVERSATION</p>
           <h2 id="services-cta-title">Not Sure Where <span>to Start?</span></h2>
           <p>Tell us what you&apos;re trying to solve, not just what you think you need. We&apos;ll help figure out the right approach together.</p>
         </div>
         <div className="services-final-actions">
-          <a className="services-primary-cta" href="/about#project-enquiry">
+          <a className="conversation-cta" href="/about#project-enquiry">
             Discuss Your Requirement <span aria-hidden="true">↗</span>
           </a>
-          <a className="services-whatsapp-cta" href="/about#project-enquiry">
+          <a className="conversation-cta" href="/about#project-enquiry">
             Chat on WhatsApp <span aria-hidden="true">↗</span>
           </a>
         </div>
       </section>
 
-      <SiteFooter />
+      <CommonFooter />
     </main>
   );
 }

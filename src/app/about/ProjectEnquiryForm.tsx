@@ -1,17 +1,56 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
+import Image from "next/image";
 
-type ProjectEnquiryFormProps = {
-  recipient: string;
-};
-
-export default function ProjectEnquiryForm({ recipient }: ProjectEnquiryFormProps) {
+export default function ProjectEnquiryForm() {
   const [status, setStatus] = useState("");
+  const [isSuccess, setIsSuccess] = useState(false);
+  const isSubmitting = useRef(false);
+  const successCloseButton = useRef<HTMLButtonElement>(null);
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  useEffect(() => {
+    if (!isSuccess) {
+      return;
+    }
+
+    const previousFocus = document.activeElement instanceof HTMLElement
+      ? document.activeElement
+      : null;
+    successCloseButton.current?.focus();
+
+    const handleDialogKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsSuccess(false);
+        setStatus("");
+      } else if (event.key === "Tab") {
+        event.preventDefault();
+        successCloseButton.current?.focus();
+      }
+    };
+
+    document.addEventListener("keydown", handleDialogKeyDown);
+    return () => {
+      document.removeEventListener("keydown", handleDialogKeyDown);
+      previousFocus?.focus();
+    };
+  }, [isSuccess]);
+
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (isSubmitting.current) {
+      return;
+    }
+
+    const form = event.currentTarget;
+
+    const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
+    if (!accessKey) {
+      setIsSuccess(false);
+      setStatus("The enquiry form is not configured yet. Please email stellyxtechnologies@gmail.com.");
+      return;
+    }
 
     const formData = new FormData(event.currentTarget);
     const messageLines: string[] = [];
@@ -19,10 +58,56 @@ export default function ProjectEnquiryForm({ recipient }: ProjectEnquiryFormProp
       messageLines.push(`${key}: ${value}`);
     });
 
-    const subject = encodeURIComponent("Project enquiry");
-    const body = encodeURIComponent(messageLines.join("\n"));
-    setStatus("Your email app should open with your enquiry ready to send.");
-    window.location.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
+    isSubmitting.current = true;
+    setIsSuccess(false);
+    setStatus("Sending your enquiry...");
+
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          access_key: accessKey,
+          subject: "STELLYX | New Client Enquiry",
+          from_name: "STELLYX Website Form",
+          name: String(formData.get("Full name") || ""),
+          email: String(formData.get("Email") || ""),
+          message: messageLines.join("\n"),
+        }),
+      });
+      const result: unknown = await response.json();
+
+      if (
+        !response.ok ||
+        typeof result !== "object" ||
+        result === null ||
+        !("success" in result) ||
+        result.success !== true
+      ) {
+        const providerMessage =
+          typeof result === "object" &&
+          result !== null &&
+          "message" in result &&
+          typeof result.message === "string"
+            ? result.message
+            : "";
+        throw new Error(providerMessage || "Please try again in a moment.");
+      }
+
+      form.reset();
+      setIsSuccess(true);
+      setStatus("Your enquiry has been sent. We’ll be in touch soon.");
+    } catch (error) {
+      console.error("Could not submit the website enquiry.", error);
+      setIsSuccess(false);
+      setStatus(
+        error instanceof Error && error.message !== "Failed to fetch"
+          ? `Your enquiry could not be sent. ${error.message}`
+          : "Your enquiry could not be sent. Please check your connection and try again.",
+      );
+    } finally {
+      isSubmitting.current = false;
+    }
   };
 
   return (
@@ -101,9 +186,49 @@ export default function ProjectEnquiryForm({ recipient }: ProjectEnquiryFormProp
         </button>
       </div>
       <p className="about-form-delivery-note">
-        Submitting opens your email app with the enquiry prepared. It won&apos;t be sent until you choose to send it.
+        Your enquiry will be sent securely to the STELLYX team.
       </p>
-      <p className="about-form-status" aria-live="polite">{status}</p>
+      {isSuccess && (
+        <div className="about-form-success-overlay">
+          <section
+            className="about-form-success-dialog"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="about-form-success-title"
+          >
+            <button
+              ref={successCloseButton}
+              className="about-form-success-close"
+              type="button"
+              onClick={() => {
+                setIsSuccess(false);
+                setStatus("");
+              }}
+            >
+              Close
+            </button>
+            <div className="about-mail-scene" role="img" aria-label="A letter being posted">
+              <Image
+                className="about-postbox-image"
+                src="/collage/chat/enquiry-postbox.png"
+                alt=""
+                width={567}
+                height={484}
+              />
+              <svg className="about-mail-letter" viewBox="0 0 52 36" aria-hidden="true">
+                <rect x=".75" y=".75" width="50.5" height="34.5" rx="2.5" fill="#fffdf8" stroke="#c9bdad" strokeWidth="1.5" />
+                <rect x="40" y="4" width="7" height="9" rx=".7" fill="#ded3e4" stroke="#a99ab5" strokeWidth="1" />
+                <path d="M41 6h5m-5 2h5m-5 2h5" stroke="#a99ab5" strokeWidth=".7" />
+                <path d="M4 5l22 16L48 5M4 32l14-12m30 12L34 20" fill="none" stroke="#bcaec2" strokeWidth="1.5" />
+                <path d="M7 25h11m-11 3h8" stroke="#d0c6b8" strokeWidth="1.2" strokeLinecap="round" />
+              </svg>
+            </div>
+            <h3 id="about-form-success-title">Enquiry sent!</h3>
+            <p>{status}</p>
+          </section>
+        </div>
+      )}
+      <p className="about-form-status" aria-live="polite">{isSuccess ? "" : status}</p>
     </form>
   );
 }
