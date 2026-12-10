@@ -157,11 +157,12 @@ export default function ProjectEnquiryForm() {
           <label htmlFor="enquiry-budget">Approximate budget</label>
           <select id="enquiry-budget" name="Approximate budget" defaultValue="">
             <option value="">Choose if you know</option>
+            <option>Below ₹5,000</option>
+            <option>₹5,000–₹10,000</option>
+            <option>₹10,000–₹20,000</option>
+            <option>₹20,000–₹30,000</option>
+            <option>₹30,000 and above</option>
             <option>Not sure yet</option>
-            <option>Under ₹25,000</option>
-            <option>₹25,000–₹50,000</option>
-            <option>₹50,000–₹1,00,000</option>
-            <option>₹1,00,000+</option>
             <option>Prefer to discuss</option>
           </select>
           <small>Genuinely optional. &quot;Not sure yet&quot; is a perfectly good answer.</small>
