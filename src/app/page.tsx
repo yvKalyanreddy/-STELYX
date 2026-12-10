@@ -1,6 +1,7 @@
 /*  */
 "use client";
 import CommonFooter from "./components/CommonFooter";
+import SiteHeader from "./components/SiteHeader";
 import Link from "next/link";
 import Image from "next/image";
 import ScrapbookJournal from './ScrapbookJournal';
@@ -14,41 +15,7 @@ export default function Home() {
   return (
     <main className="page">
       
-
-      <nav className="nav" aria-label="Main navigation">
-        <Link className="brand" href="/" aria-label="STELLYX home">
-          <img className="brand-mark" src="/favicon.svg" alt="" width="26" height="26" />
-          <span>STELLYX</span>
-        </Link>
-
-        <div className="nav-links">
-          <Link href="/">Work</Link>
-          <Link href="/services">Services</Link>
-          <Link href="/about">About</Link>
-          {SHOW_IMPACT_SECTION && <Link href="/#insights">Insights</Link>}
-        </div>
-
-        <a
-          className="nav-cta"
-          href="/about#project-enquiry"
-          aria-label="Let's Talk"
-        >
-          <Image
-            src="/collage/nav_bar/lets_talk.png" // Change image path here if needed
-            alt=""
-            width={724}
-            height={344}
-            priority
-            className="nav-cta__image"
-          />
-
-          <span className="nav-cta__text">
-            Let&apos;s Talk <span aria-hidden="true">↗</span>
-          </span>
-        </a>
-
-      </nav>
-
+      <SiteHeader active="work" />
 
       <section className="hero" id="work">
         {/* Static torn-paper background */}

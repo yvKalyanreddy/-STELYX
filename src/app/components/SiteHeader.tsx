@@ -1,5 +1,8 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { useState } from "react";
 
 type SiteHeaderProps = {
   active?: "work" | "services" | "about";
@@ -8,6 +11,8 @@ type SiteHeaderProps = {
 const SHOW_INSIGHTS_LINK = false;
 
 export default function SiteHeader({ active }: SiteHeaderProps) {
+  const [menuOpen, setMenuOpen] = useState(false);
+
   return (
     <nav className="nav" aria-label="Main navigation">
       <Link className="brand" href="/" aria-label="STELLYX home">
@@ -15,22 +20,35 @@ export default function SiteHeader({ active }: SiteHeaderProps) {
         <span>STELLYX</span>
       </Link>
 
-      <div className="nav-links">
-        <Link className={active === "work" ? "nav-link active" : "nav-link"} href="/">
+      <div id="primary-navigation" className={`nav-links${menuOpen ? " is-open" : ""}`}>
+        <Link className={active === "work" ? "nav-link active" : "nav-link"} href="/" onClick={() => setMenuOpen(false)}>
           Work
         </Link>
-        <Link className={active === "services" ? "nav-link active" : "nav-link"} href="/services">
+        <Link className={active === "services" ? "nav-link active" : "nav-link"} href="/services" onClick={() => setMenuOpen(false)}>
           Services
         </Link>
-        <Link className={active === "about" ? "nav-link active" : "nav-link"} href="/about">
+        <Link className={active === "about" ? "nav-link active" : "nav-link"} href="/about" onClick={() => setMenuOpen(false)}>
           About
         </Link>
         {SHOW_INSIGHTS_LINK && (
-          <Link className="nav-link" href="/#insights">
+          <Link className="nav-link" href="/#insights" onClick={() => setMenuOpen(false)}>
             Insights
           </Link>
         )}
       </div>
+
+      <button
+        className={`nav-toggle${menuOpen ? " is-open" : ""}`}
+        type="button"
+        aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+        aria-expanded={menuOpen}
+        aria-controls="primary-navigation"
+        onClick={() => setMenuOpen((isOpen) => !isOpen)}
+      >
+        <span className="nav-toggle__line" aria-hidden="true" />
+        <span className="nav-toggle__line" aria-hidden="true" />
+        <span className="nav-toggle__line" aria-hidden="true" />
+      </button>
 
       <a
         className="nav-cta"
