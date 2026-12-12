@@ -48,13 +48,19 @@ export default function CommonFooter() {
         <div className={styles.socials}>
           <span className={styles.socialLabel}>FOLLOW US</span>
           <div className={styles.socialButtons}>
-            <button type="button" className={styles.socialButton} aria-label="Instagram (coming soon)">
+            <a
+              className={styles.socialButton}
+              href="https://www.instagram.com/stellyxtechnologies/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Visit STELLYX on Instagram"
+            >
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <rect x="3" y="3" width="18" height="18" rx="5" />
                 <circle cx="12" cy="12" r="4" />
                 <circle className={styles.instagramDot} cx="17.5" cy="6.5" r="0.8" />
               </svg>
-            </button>
+            </a>
             <button type="button" className={styles.socialButton} aria-label="LinkedIn (coming soon)">
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M5.2 3.5a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4ZM3.4 9.5H7v11H3.4v-11Zm5.8 0h3.5V11h.05c.5-.95 1.7-1.95 3.5-1.95 3.75 0 4.45 2.45 4.45 5.65v5.8h-3.65v-5.15c0-1.25-.02-2.85-1.75-2.85-1.75 0-2 1.35-2 2.75v5.25H9.2v-11Z" />

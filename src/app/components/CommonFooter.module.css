@@ -166,7 +166,7 @@
   border: 1px solid rgba(245, 243, 237, 0.28);
   border-radius: 50%;
   background: rgba(17, 19, 24, 0.5);
-  color: #f5f3ed;
+  color: #bda7ff;
   cursor: pointer;
   pointer-events: auto;
   transition: color 180ms ease, border-color 180ms ease, background 180ms ease, transform 180ms ease;
